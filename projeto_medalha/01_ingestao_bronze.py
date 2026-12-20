@@ -10,6 +10,8 @@ from dotenv import load_dotenv
 import requests
 
 
+# Esta alteração foi feita directamente no GitHub
+
 
 PASTA = Path(__file__).parent
 PASTA_BRONZE = PASTA / "data_lake" / "bronze"
