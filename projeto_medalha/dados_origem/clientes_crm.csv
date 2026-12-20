@@ -1,0 +1,23 @@
+id_cliente;nome_cliente;email;segmento;cidade;data_registo
+C001;  João Baptista ;JOAO.BAPTISTA@kwanza.co.ao;Corporativo;Luanda;2025-01-15
+C002;Dra. Maria Fernandes;maria.fernandes@atlantico.ao;corporativo ;Benguela;2025-02-10
+C003;Carlos Mendes;carlos.mendes @rede.co.ao;PME;Huambo;18/02/2025
+C004;Ana Paula Silva;ana.silva@comercio.ao;Retalho;Lubango;2025-03-01
+C004;Ana Paula Silva;ana.silva@comercio.ao;Retalho;Lubango;2025-03-01
+C005;Sr. Paulo Kassoma;paulo.kassoma@spam.biz;PME;Luanda;2025-03-12
+C006;Helena Neto;helena.neto.sem.arroba.ao;Corporativo;Cabinda;2025-03-20
+C007;   ;sem.nome@empresa.ao;Retalho;Luanda;2025-04-02
+C008;Mateus Domingos;MATEUS@parceiro-energia.co.ao;CORPORATIVO;Soyo;2025-04-15
+C009;Teresa Lukeba;teresa@loja.ao;pme;Malanje;2025-05-01
+C010;Eng. Rui Vicente;rui.vicente@obras.co.ao;Corporativo;;2025-05-11
+C011; Sofia Costa ;sofia.costa@promo.tv;Retalho;Lobito;2025-05-19
+C012;Pedro Manuel;pedro.antigo@mail.ao;PME;Luanda;2025-01-10
+C012;Pedro Manuel;pedro.novo@mail.ao;PME;Talatona;2025-06-05
+C013;Beatriz Sebastião;beatriz@farmacia.co.ao;PME;Benguela;2025-06-18
+C014;Daniel Francisco;;Retalho;Huambo;2025-07-01
+C015;Dr. Miguel Gaspar;miguel.gaspar@clinica.ao;Corporativo;Luanda;22/07/2025
+C016;Cláudia Vieira;claudia.vieira@hotel.co.ao;corporativo;Namibe;2025-08-09
+C017;Fernando Teixeira;fernando@oficina.ao;PME;N/A;2025-08-25
+C018;Isabel Joaquim;isabel.joaquim@escola.ao;Retalho;Uíge;data_errada
+C019;António Salvador;antonio.salvador@logistica.co.ao;Corporativo;Luanda;2025-09-14
+C020;Marta Gonçalves;marta.g@boutique.ao;retalho ;Benguela;2025-10-03

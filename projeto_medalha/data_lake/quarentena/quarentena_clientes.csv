@@ -1,0 +1,5 @@
+﻿id_cliente;nome_cliente;email;segmento;cidade;data_registo;_fonte;_ingerido_em;_motivo_rejeicao
+C006;Helena Neto;helena.neto.sem.arroba.ao;Corporativo;Cabinda;2025-03-20;csv_clientes_crm;2026-12-15T17:58:52;E-mail ausente ou sem @
+C007;;sem.nome@empresa.ao;Retalho;Luanda;2025-04-02;csv_clientes_crm;2026-12-15T17:58:52;Nome do cliente em falta
+C014;Daniel Francisco;;Retalho;Huambo;2025-07-01;csv_clientes_crm;2026-12-15T17:58:52;E-mail ausente ou sem @
+C018;Isabel Joaquim;isabel.joaquim@escola.ao;Retalho;Uíge;;csv_clientes_crm;2026-12-15T17:58:52;Data de registo inválida

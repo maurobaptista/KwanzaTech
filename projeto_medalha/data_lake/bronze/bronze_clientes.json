@@ -1,0 +1,222 @@
+[
+    {
+        "id_cliente": "C001",
+        "nome_cliente": "  João Baptista ",
+        "email": "JOAO.BAPTISTA@kwanza.co.ao",
+        "segmento": "Corporativo",
+        "cidade": "Luanda",
+        "data_registo": "2025-01-15",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C002",
+        "nome_cliente": "Dra. Maria Fernandes",
+        "email": "maria.fernandes@atlantico.ao",
+        "segmento": "corporativo ",
+        "cidade": "Benguela",
+        "data_registo": "2025-02-10",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C003",
+        "nome_cliente": "Carlos Mendes",
+        "email": "carlos.mendes @rede.co.ao",
+        "segmento": "PME",
+        "cidade": "Huambo",
+        "data_registo": "18/02/2025",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C004",
+        "nome_cliente": "Ana Paula Silva",
+        "email": "ana.silva@comercio.ao",
+        "segmento": "Retalho",
+        "cidade": "Lubango",
+        "data_registo": "2025-03-01",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C004",
+        "nome_cliente": "Ana Paula Silva",
+        "email": "ana.silva@comercio.ao",
+        "segmento": "Retalho",
+        "cidade": "Lubango",
+        "data_registo": "2025-03-01",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C005",
+        "nome_cliente": "Sr. Paulo Kassoma",
+        "email": "paulo.kassoma@spam.biz",
+        "segmento": "PME",
+        "cidade": "Luanda",
+        "data_registo": "2025-03-12",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C006",
+        "nome_cliente": "Helena Neto",
+        "email": "helena.neto.sem.arroba.ao",
+        "segmento": "Corporativo",
+        "cidade": "Cabinda",
+        "data_registo": "2025-03-20",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C007",
+        "nome_cliente": "   ",
+        "email": "sem.nome@empresa.ao",
+        "segmento": "Retalho",
+        "cidade": "Luanda",
+        "data_registo": "2025-04-02",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C008",
+        "nome_cliente": "Mateus Domingos",
+        "email": "MATEUS@parceiro-energia.co.ao",
+        "segmento": "CORPORATIVO",
+        "cidade": "Soyo",
+        "data_registo": "2025-04-15",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C009",
+        "nome_cliente": "Teresa Lukeba",
+        "email": "teresa@loja.ao",
+        "segmento": "pme",
+        "cidade": "Malanje",
+        "data_registo": "2025-05-01",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C010",
+        "nome_cliente": "Eng. Rui Vicente",
+        "email": "rui.vicente@obras.co.ao",
+        "segmento": "Corporativo",
+        "cidade": "",
+        "data_registo": "2025-05-11",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C011",
+        "nome_cliente": " Sofia Costa ",
+        "email": "sofia.costa@promo.tv",
+        "segmento": "Retalho",
+        "cidade": "Lobito",
+        "data_registo": "2025-05-19",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C012",
+        "nome_cliente": "Pedro Manuel",
+        "email": "pedro.antigo@mail.ao",
+        "segmento": "PME",
+        "cidade": "Luanda",
+        "data_registo": "2025-01-10",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C012",
+        "nome_cliente": "Pedro Manuel",
+        "email": "pedro.novo@mail.ao",
+        "segmento": "PME",
+        "cidade": "Talatona",
+        "data_registo": "2025-06-05",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C013",
+        "nome_cliente": "Beatriz Sebastião",
+        "email": "beatriz@farmacia.co.ao",
+        "segmento": "PME",
+        "cidade": "Benguela",
+        "data_registo": "2025-06-18",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C014",
+        "nome_cliente": "Daniel Francisco",
+        "email": "",
+        "segmento": "Retalho",
+        "cidade": "Huambo",
+        "data_registo": "2025-07-01",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C015",
+        "nome_cliente": "Dr. Miguel Gaspar",
+        "email": "miguel.gaspar@clinica.ao",
+        "segmento": "Corporativo",
+        "cidade": "Luanda",
+        "data_registo": "22/07/2025",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C016",
+        "nome_cliente": "Cláudia Vieira",
+        "email": "claudia.vieira@hotel.co.ao",
+        "segmento": "corporativo",
+        "cidade": "Namibe",
+        "data_registo": "2025-08-09",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C017",
+        "nome_cliente": "Fernando Teixeira",
+        "email": "fernando@oficina.ao",
+        "segmento": "PME",
+        "cidade": "N/A",
+        "data_registo": "2025-08-25",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C018",
+        "nome_cliente": "Isabel Joaquim",
+        "email": "isabel.joaquim@escola.ao",
+        "segmento": "Retalho",
+        "cidade": "Uíge",
+        "data_registo": "data_errada",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C019",
+        "nome_cliente": "António Salvador",
+        "email": "antonio.salvador@logistica.co.ao",
+        "segmento": "Corporativo",
+        "cidade": "Luanda",
+        "data_registo": "2025-09-14",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    },
+    {
+        "id_cliente": "C020",
+        "nome_cliente": "Marta Gonçalves",
+        "email": "marta.g@boutique.ao",
+        "segmento": "retalho ",
+        "cidade": "Benguela",
+        "data_registo": "2025-10-03",
+        "_fonte": "csv_clientes_crm",
+        "_ingerido_em": "2026-12-15T17:58:52"
+    }
+]

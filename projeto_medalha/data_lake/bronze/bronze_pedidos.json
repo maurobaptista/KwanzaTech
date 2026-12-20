@@ -1,0 +1,451 @@
+[
+    {
+        "id_pedido": "ORD-1001",
+        "data_pedido": "2026-11-01T10:15:00",
+        "canal": "Web",
+        "cliente": {
+            "id_cliente": "C001"
+        },
+        "item": {
+            "id_produto": "P001",
+            "quantidade": 3,
+            "desconto_pct": 5
+        },
+        "pagamento": {
+            "metodo": "Transferência",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1002",
+        "data_pedido": "2026-11-02T14:30:00",
+        "canal": "App",
+        "cliente": {
+            "id_cliente": "C002"
+        },
+        "item": {
+            "id_produto": "P002",
+            "quantidade": "4",
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "pago "
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1003",
+        "data_pedido": "03/11/2026",
+        "canal": "Web",
+        "cliente": {
+            "id_cliente": " c003 "
+        },
+        "item": {
+            "id_produto": "P003",
+            "quantidade": 2,
+            "desconto_pct": 10
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1004",
+        "data_pedido": "2026-11-04T09:00:00",
+        "canal": "App",
+        "cliente": {
+            "id_cliente": "C004"
+        },
+        "item": {
+            "id_produto": "p005 ",
+            "quantidade": 5,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1004",
+        "data_pedido": "2026-11-04T09:00:00",
+        "canal": "App",
+        "cliente": {
+            "id_cliente": "C004"
+        },
+        "item": {
+            "id_produto": "p005 ",
+            "quantidade": 5,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1005",
+        "data_pedido": "2026-11-05T11:20:00",
+        "canal": "B2B Direto",
+        "cliente": {
+            "id_cliente": "C008"
+        },
+        "item": {
+            "id_produto": "P007",
+            "quantidade": 1,
+            "desconto_pct": 8
+        },
+        "pagamento": {
+            "metodo": "Transferência",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1006",
+        "data_pedido": "2026-11-06T16:45:00",
+        "canal": "Web",
+        "cliente": {
+            "id_cliente": "C009"
+        },
+        "item": {
+            "id_produto": "P006",
+            "quantidade": 10,
+            "desconto_pct": null
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1007",
+        "data_pedido": "2026-11-07T08:50:00",
+        "canal": "B2B Direto",
+        "cliente": {
+            "id_cliente": "C010"
+        },
+        "item": {
+            "id_produto": "P004",
+            "quantidade": 6,
+            "desconto_pct": 5
+        },
+        "pagamento": {
+            "metodo": "Transferência",
+            "status": "PENDENTE"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1008",
+        "data_pedido": "2026-11-08T13:10:00",
+        "canal": "App",
+        "cliente": {
+            "id_cliente": "C012"
+        },
+        "item": {
+            "id_produto": "P014",
+            "quantidade": 2,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1009",
+        "data_pedido": "2026-11-09T15:00:00",
+        "canal": "Web",
+        "cliente": {
+            "id_cliente": "C013"
+        },
+        "item": {
+            "id_produto": "P012",
+            "quantidade": -2,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1010",
+        "data_pedido": "2026-11-10T10:05:00",
+        "canal": "B2B Direto",
+        "cliente": {
+            "id_cliente": "C015"
+        },
+        "item": {
+            "id_produto": "P011",
+            "quantidade": 2,
+            "desconto_pct": 5
+        },
+        "pagamento": {
+            "metodo": "Transferência",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1011",
+        "data_pedido": "2026-11-11T17:30:00",
+        "canal": "App",
+        "cliente": {
+            "id_cliente": "C016"
+        },
+        "item": {
+            "id_produto": "P016",
+            "quantidade": 4,
+            "desconto_pct": 0
+        },
+        "pagamento": null,
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1012",
+        "data_pedido": "2026-11-12T12:00:00",
+        "canal": "Web",
+        "cliente": {
+            "id_cliente": "C005"
+        },
+        "item": {
+            "id_produto": "P006",
+            "quantidade": 3,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1013",
+        "data_pedido": "2026-11-13T09:40:00",
+        "canal": "B2B Direto",
+        "cliente": {
+            "id_cliente": "C019"
+        },
+        "item": {
+            "id_produto": "P008",
+            "quantidade": 5,
+            "desconto_pct": 10
+        },
+        "pagamento": {
+            "metodo": "Transferência",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1014",
+        "data_pedido": "2026-11-14T14:15:00",
+        "canal": "App",
+        "cliente": {
+            "id_cliente": "C020"
+        },
+        "item": {
+            "id_produto": "P021",
+            "quantidade": 0,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1015",
+        "data_pedido": "2026-11-15T11:00:00",
+        "canal": "Web",
+        "cliente": {
+            "id_cliente": "C999"
+        },
+        "item": {
+            "id_produto": "P001",
+            "quantidade": 1,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1016",
+        "data_pedido": "2026-11-16T16:20:00",
+        "canal": "Web",
+        "cliente": {
+            "id_cliente": "C001"
+        },
+        "item": {
+            "id_produto": "P019",
+            "quantidade": 4,
+            "desconto_pct": 12
+        },
+        "pagamento": {
+            "metodo": "Transferência",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1017",
+        "data_pedido": "2026-11-17T10:30:00",
+        "canal": "App",
+        "cliente": {
+            "id_cliente": "C002"
+        },
+        "item": null,
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1018",
+        "data_pedido": "18/11/2026",
+        "canal": "B2B Direto",
+        "cliente": {
+            "id_cliente": "C008"
+        },
+        "item": {
+            "id_produto": "P017",
+            "quantidade": 8,
+            "desconto_pct": 5
+        },
+        "pagamento": {
+            "metodo": "Transferência",
+            "status": "CANCELADO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1019",
+        "data_pedido": "2026-11-19T15:45:00",
+        "canal": "Web",
+        "cliente": {
+            "id_cliente": "C013"
+        },
+        "item": {
+            "id_produto": "P999",
+            "quantidade": 2,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1020",
+        "data_pedido": "2026-13-45",
+        "canal": "App",
+        "cliente": {
+            "id_cliente": "C016"
+        },
+        "item": {
+            "id_produto": "P002",
+            "quantidade": 1,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1021",
+        "data_pedido": "2026-11-21T09:10:00",
+        "canal": "Web",
+        "cliente": {
+            "id_cliente": "C019"
+        },
+        "item": {
+            "id_produto": "P013",
+            "quantidade": 3,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Transferência",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1022",
+        "data_pedido": "2026-11-22T18:00:00",
+        "canal": "App",
+        "cliente": {
+            "id_cliente": "C020"
+        },
+        "item": {
+            "id_produto": "P006",
+            "quantidade": 2,
+            "desconto_pct": 150
+        },
+        "pagamento": {
+            "metodo": "Multicaixa",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    },
+    {
+        "id_pedido": "ORD-1023",
+        "data_pedido": "2026-11-23T11:25:00",
+        "canal": "B2B Direto",
+        "cliente": {
+            "id_cliente": "C015"
+        },
+        "item": {
+            "id_produto": "P018",
+            "quantidade": 2,
+            "desconto_pct": 0
+        },
+        "pagamento": {
+            "metodo": "Transferência",
+            "status": "PAGO"
+        },
+        "_fonte": "api_ecommerce_pedidos",
+        "_ingerido_em": "2026-12-15T17:58:56"
+    }
+]
