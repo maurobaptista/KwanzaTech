@@ -176,33 +176,136 @@ def limpar_produtos(caminho_bronze):
     return df_silver, df_quarentena
 
 
+
+# ================= 3. TRANSFORMAÇÃO DE PEDIDOS ===================
+def limpar_pedidos(caminho_bronze, df_clientes_silver, df_produtos_silver):
+    logging.info("[SILVER - PEDIDOS] Iniciando limpeza e validação...")
+    df = pd.read_json(caminho_bronze, encoding="utf-8")
+    total_entrada = len(df)
+
+    # 1. Limpar espaços e converter vazios disfarçados em Nulo Real (pd.NA)
+    colunas_texto = [
+        "id_pedido", "id_cliente", "id_produto",
+        "quantidade", "desconto_pct", "status", "data_pedido"
+    ]
+    valores_falsos = ["", "N/A", "n/a", "NULL", "null", "None", "nan", "NaN"]
+
+    for col in colunas_texto:
+        if col in df.columns:
+            df[col] = df[col].astype("string").str.strip()
+            df[col] = df[col].replace(valores_falsos, pd.NA)
+
+    # 2. Padronizar todas as chaves (Primária e Estrangeiras)
+    for col_chave in ["id_pedido", "id_cliente", "id_produto"]:
+        df[col_chave] = df[col_chave].str.upper()
+
+    # 3. Limpar e converter números (quantidade e desconto_pct)
+    df["quantidade"] = pd.to_numeric(df["quantidade"], errors="coerce")
+
+    desconto_limpo = (
+        df["desconto_pct"]
+        .str.replace("%", "", regex=False)
+        .str.replace(",", ".", regex=False)
+        .str.strip()
+    )
+    # Desconto vazio é erro recuperável -> assume 0.0 (sem desconto)
+    df["desconto_pct"] = pd.to_numeric(desconto_limpo, errors="coerce").fillna(0.0)
+
+    # 4. Padronizar status do pedido e converter datas
+    mapa_status = {
+        "CONCLUIDO": "Concluído",
+        "CONCLUÍDO": "Concluído",
+        "PAGO": "Concluído",
+        "ENTREGUE": "Concluído",
+        "PENDENTE": "Pendente",
+        "EM PROCESSAMENTO": "Pendente",
+        "CANCELADO": "Cancelado",
+        "DEVOLVIDO": "Cancelado"
+    }
+    df["status"] = df["status"].str.upper().map(mapa_status).fillna("Desconhecido")
+    df["data_pedido"] = pd.to_datetime(df["data_pedido"], format="mixed", dayfirst=True, errors="coerce")
+
+    if "_ingerido_em" in df.columns:
+        df["_ingerido_em"] = pd.to_datetime(df["_ingerido_em"], errors="coerce")
+
+    # 5. Desduplicar mantendo a versão mais recente por id_pedido
+    antes_dedup = len(df)
+    df = df.sort_values(by="data_pedido", ascending=True, na_position="first")
+    df = df.drop_duplicates(subset=["id_pedido"], keep="last")
+    df = df.sort_values(by="id_pedido").reset_index(drop=True)
+    duplicados_removidos = antes_dedup - len(df)
+
+    # 6. Preparar conjuntos de chaves válidas da Silver (Integridade Referencial)
+    clientes_validos = set(df_clientes_silver["id_cliente"])
+    produtos_validos = set(df_produtos_silver["id_produto"])
+
+    # 7. Regras de Quarentena (Qualidade + Integridade Referencial)
+    df["_motivo_rejeicao"] = ""
+    df.loc[df["id_pedido"].isna(), "_motivo_rejeicao"] += "ID do pedido em falta; "
+    df.loc[df["id_cliente"].isna(), "_motivo_rejeicao"] += "ID do cliente em falta; "
+    df.loc[df["id_produto"].isna(), "_motivo_rejeicao"] += "ID do produto em falta; "
+    df.loc[df["quantidade"].isna() | (df["quantidade"] <= 0), "_motivo_rejeicao"] += "Quantidade ausente ou <= 0; "
+    df.loc[(df["desconto_pct"] < 0) | (df["desconto_pct"] > 100), "_motivo_rejeicao"] += "Desconto fora do intervalo 0-100%; "
+    df.loc[df["data_pedido"].isna(), "_motivo_rejeicao"] += "Data do pedido inválida; "
+    df.loc[df["status"] == "Desconhecido", "_motivo_rejeicao"] += "Status do pedido desconhecido; "
+
+    # Verificação de Integridade Referencial (só acusa se o ID não for nulo, para não duplicar motivo)
+    df.loc[
+        df["id_cliente"].notna() & ~df["id_cliente"].isin(clientes_validos),
+        "_motivo_rejeicao"
+    ] += "Cliente não encontrado na Silver (órfão); "
+
+    df.loc[
+        df["id_produto"].notna() & ~df["id_produto"].isin(produtos_validos),
+        "_motivo_rejeicao"
+    ] += "Produto não encontrado na Silver (órfão/quarentena); "
+
+    df["_motivo_rejeicao"] = df["_motivo_rejeicao"].str.strip("; ")
+
+    # 8. Separar Aprovados vs. Quarentena e impor tipo inteiro na quantidade
+    mascara_erro = df["_motivo_rejeicao"] != ""
+    df_quarentena = df[mascara_erro].copy()
+    df_silver = df[~mascara_erro].drop(columns=["_motivo_rejeicao"]).copy()
+
+    df_silver["quantidade"] = df_silver["quantidade"].astype(int)
+    df_silver["_processado_em"] = datetime.now().isoformat(timespec="seconds")
+
+    logging.info(
+        f"[SILVER - PEDIDOS] Reconciliação -> Entrada: {total_entrada} | "
+        f"Duplicados: {duplicados_removidos} | Quarentena: {len(df_quarentena)} | "
+        f"Aprovados: {len(df_silver)}"
+    )
+    return df_silver, df_quarentena
+
+
 if __name__ == "__main__":
     PASTA_SILVER.mkdir(parents=True, exist_ok=True)
     PASTA_QUARENTENA.mkdir(parents=True, exist_ok=True)
 
-    # --- 1. Execução Clientes ---
+    # --- 1. Execução Clientes (Mestre 1) ---
     df_cli_silver, df_cli_quarentena = limpar_clientes(PASTA_BRONZE / "bronze_clientes.json")
     df_cli_silver.to_parquet(PASTA_SILVER / "silver_clientes.parquet", index=False)
     df_cli_quarentena.to_csv(PASTA_QUARENTENA / "quarentena_clientes.csv", sep=";", index=False, encoding="utf-8-sig")
 
-    # --- 2. Execução Produtos ---
+    # --- 2. Execução Produtos (Mestre 2) ---
     df_prod_silver, df_prod_quarentena = limpar_produtos(PASTA_BRONZE / "bronze_produtos.json")
     df_prod_silver.to_parquet(PASTA_SILVER / "silver_produtos.parquet", index=False)
     df_prod_quarentena.to_csv(PASTA_QUARENTENA / "quarentena_produtos.csv", sep=";", index=False, encoding="utf-8-sig")
 
-    print("\n--- PRODUTOS APROVADOS NA SILVER (17 esperados) ---")
-    print(df_prod_silver.to_string())
+    # --- 3. Execução Pedidos (Transacional - depende de Clientes e Produtos!) ---
+    df_ped_silver, df_ped_quarentena = limpar_pedidos(
+        PASTA_BRONZE / "bronze_pedidos.json",
+        df_cli_silver,
+        df_prod_silver
+    )
+    df_ped_silver.to_parquet(PASTA_SILVER / "silver_pedidos.parquet", index=False)
+    df_ped_quarentena.to_csv(PASTA_QUARENTENA / "quarentena_pedidos.csv", sep=";", index=False, encoding="utf-8-sig")
 
-    print("\n--- PRODUTOS ENVIADOS PARA QUARENTENA (4 esperados) ---")
-    print(df_prod_quarentena[["id_produto", "nome_produto", "custo_unitario", "preco_venda", "_motivo_rejeicao"]].to_string())
+    print("\n--- PEDIDOS APROVADOS NA SILVER ---")
+    print(df_ped_silver.to_string())
 
-
-
-
-
-
-
-
+    print("\n--- PEDIDOS ENVIADOS PARA QUARENTENA ---")
+    print(df_ped_quarentena[["id_pedido", "id_cliente", "id_produto", "quantidade", "status", "_motivo_rejeicao"]].to_string())
 
 
 
