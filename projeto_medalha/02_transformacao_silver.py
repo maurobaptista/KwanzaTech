@@ -84,53 +84,43 @@ def limpar_clientes(caminho_bronze):
     return df_silver, df_quarentena
 
 
-
-# ================= 1. TRANSFORMAÇÃO DE PRODUTOS ===================
-
-
+# ================= 2. TRANSFORMAÇÃO DE PRODUTOS ===================
 def limpar_produtos(caminho_bronze):
-    logging.info("[SILVER - PRODUTO] Iniciando limpeza e validação...")
-    df=pd.read_json(caminho_bronze,encoding="utf-8")
-    total_entrada_produto=len(df)
+    logging.info("[SILVER - PRODUTOS] Iniciando limpeza e validação...")
+    df = pd.read_json(caminho_bronze, encoding="utf-8")
+    total_entrada_produto = len(df)
 
- 
-################## TRANSFORMACAO #####################
-
-
-# 1. Limpar espaços nas pontas e converter vazios disfarçados em Nulo Real (pd.NA)
-    colunas_texto=[
-    "id_produto", "nome_produto", "categoria",
+    # 1. Limpar espaços nas pontas e converter vazios disfarçados em Nulo Real (pd.NA)
+    colunas_texto = [
+        "id_produto", "nome_produto", "categoria",
         "custo_unitario", "preco_venda", "ativo", "atualizado_em"
-]
-
-    valores_falsos=["", "N/A", "n/a", "NULL", "null", "None", "nan", "NaN"]
+    ]
+    valores_falsos = ["", "N/A", "n/a", "NULL", "null", "None", "nan", "NaN"]
 
     for col in colunas_texto:
         df[col] = df[col].astype("string").str.strip()
         df[col] = df[col].replace(valores_falsos, pd.NA)
 
-# 2. Uniformizacao dos IDS ( removendo minusculas e espacos)
+    # 2. Uniformização dos IDs (fora do ciclo for)
+    df["id_produto"] = df["id_produto"].str.upper()
 
-        df["id_produto"]= df["id_produto"].str.strip().str.upper()
+    # 3. Uniformização dos números: remover 'Kz', trocar ',' por '.' e converter para float
+    for col in ["custo_unitario", "preco_venda"]:
+        texto_limpo = (
+            df[col]
+            .str.replace("Kz", "", regex=False)
+            .str.replace(",", ".", regex=False)
+            .str.strip()
+        )
+        df[col] = pd.to_numeric(texto_limpo, errors="coerce")
 
-
-# 3. Uniformizacao os numeros, removendo espacos, moedas(kz), substituindo (.) por (,) 
-    
-    for col in["custo_unitario","preco_venda"]:
-        texto_limpo=(
-        df[col].str.replace("Kz","",regex=False).str.replace(",",".",regex=False).str.strip())
-    df[col]=pd.to_numeric(texto_limpo,errors="coerce")
-
-# 4. Converter as colunas dadtas para dados do tipo datas
-
+    # 4. Converter as colunas de datas para datetime
     for col in ["atualizado_em", "_ingerido_em"]:
         df[col] = pd.to_datetime(df[col], errors="coerce")
 
-
-#5. Uniformizacao das categorias criando um dicionario de pavras com o metodo map
-
-    mapa_categoria={
-    "INFORMATICA": "Informática",
+    # 5. Uniformização das categorias com dicionário (.map)
+    mapa_categoria = {
+        "INFORMATICA": "Informática",
         "INFORMÁTICA": "Informática",
         "REDES": "Redes",
         "ACESSORIOS": "Acessórios",
@@ -142,92 +132,70 @@ def limpar_produtos(caminho_bronze):
         "SEGURANCA": "Segurança",
         "SEGURANÇA": "Segurança",
         "TESTE": "Teste"
-}
+    }
+    df["categoria"] = df["categoria"].str.upper().map(mapa_categoria).fillna("Outros")
 
-    df["categoria"]=df["categoria"].str.strip().str.upper().map(mapa_categoria).fillna("Outros")
-
-
-# 6. Padronizar estado booleano ('ativo')
-    mapa_ativo={
-
-    "SIM": True, "S": True, "1": True, "TRUE": True,
+    # 6. Padronizar estado booleano ('ativo')
+    mapa_ativo = {
+        "SIM": True, "S": True, "1": True, "TRUE": True,
         "NAO": False, "NÃO": False, "N": False, "0": False, "FALSE": False
+    }
+    df["ativo"] = df["ativo"].str.upper().map(mapa_ativo)
 
-}
-    df["ativo"]=df["ativo"].str.strip().str.upper().map(mapa_ativo)
-
-# Desduplicar os IDS_PRODUTOS
+    # 7. Desduplicar mantendo a versão mais recente por id_produto
     antes_dedup = len(df)
-    df= df.sort_values(by="atualizado_em", ascending=True, na_position="first")
-    df=df.drop_duplicates(subset=["id_produto"],keep="last")
-    df=df.sort_values(by="id_produto").reset_index(drop=True)
+    df = df.sort_values(by="atualizado_em", ascending=True, na_position="first")
+    df = df.drop_duplicates(subset=["id_produto"], keep="last")
+    df = df.sort_values(by="id_produto").reset_index(drop=True)
     duplicados_removidos = antes_dedup - len(df)
-  
 
+    # 8. Regras de Quarentena
+    df["_motivo_rejeicao"] = ""
+    df.loc[df["id_produto"].isna(), "_motivo_rejeicao"] += "ID do produto em falta; "
+    df.loc[df["nome_produto"].isna(), "_motivo_rejeicao"] += "Nome do produto em falta; "
+    df.loc[df["categoria"] == "Teste", "_motivo_rejeicao"] += "Registo de teste interno de TI; "
+    df.loc[df["custo_unitario"].isna() | (df["custo_unitario"] <= 0), "_motivo_rejeicao"] += "Custo unitário ausente ou <= 0; "
+    df.loc[df["preco_venda"].isna() | (df["preco_venda"] <= 0), "_motivo_rejeicao"] += "Preço de venda ausente ou <= 0; "
+    df.loc[df["ativo"].isna(), "_motivo_rejeicao"] += "Valor booleano 'ativo' inválido; "
+    df.loc[df["atualizado_em"].isna(), "_motivo_rejeicao"] += "Data de atualização inválida; "
+    df["_motivo_rejeicao"] = df["_motivo_rejeicao"].str.strip("; ")
 
+    # Separar Aprovados vs. Quarentena e impor tipo bool estrito na Silver
+    mascara_erro = df["_motivo_rejeicao"] != ""
+    df_quarentena = df[mascara_erro].copy()
+    df_silver = df[~mascara_erro].drop(columns=["_motivo_rejeicao"]).copy()
 
+    df_silver["ativo"] = df_silver["ativo"].astype(bool)
+    df_silver["_processado_em"] = datetime.now().isoformat(timespec="seconds")
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    logging.info(
+        f"[SILVER - PRODUTOS] Reconciliação -> Entrada: {total_entrada_produto} | "
+        f"Duplicados: {duplicados_removidos} | Quarentena: {len(df_quarentena)} | "
+        f"Aprovados: {len(df_silver)}"
+    )
+    return df_silver, df_quarentena
 
 
 if __name__ == "__main__":
     PASTA_SILVER.mkdir(parents=True, exist_ok=True)
     PASTA_QUARENTENA.mkdir(parents=True, exist_ok=True)
 
-    df_clientes_silver, df_clientes_quarentena = limpar_clientes(
-        PASTA_BRONZE / "bronze_clientes.json"
-    )
+    # --- 1. Execução Clientes ---
+    df_cli_silver, df_cli_quarentena = limpar_clientes(PASTA_BRONZE / "bronze_clientes.json")
+    df_cli_silver.to_parquet(PASTA_SILVER / "silver_clientes.parquet", index=False)
+    df_cli_quarentena.to_csv(PASTA_QUARENTENA / "quarentena_clientes.csv", sep=";", index=False, encoding="utf-8-sig")
 
-    # Grava Aprovados em Parquet (para o Data Lake) e Rejeitados em CSV (para humanos no Excel)
-    df_clientes_silver.to_parquet(PASTA_SILVER / "silver_clientes.parquet", index=False)
-    df_clientes_quarentena.to_csv(
-        PASTA_QUARENTENA / "quarentena_clientes.csv",
-        sep=";",
-        index=False,
-        encoding="utf-8-sig"
-    )
+    # --- 2. Execução Produtos ---
+    df_prod_silver, df_prod_quarentena = limpar_produtos(PASTA_BRONZE / "bronze_produtos.json")
+    df_prod_silver.to_parquet(PASTA_SILVER / "silver_produtos.parquet", index=False)
+    df_prod_quarentena.to_csv(PASTA_QUARENTENA / "quarentena_produtos.csv", sep=";", index=False, encoding="utf-8-sig")
 
-    print("\n--- CLIENTES APROVADOS NA SILVER (16 esperados) ---")
-    print(df_clientes_silver.to_string())
+    print("\n--- PRODUTOS APROVADOS NA SILVER (17 esperados) ---")
+    print(df_prod_silver.to_string())
 
-    print("\n--- CLIENTES ENVIADOS PARA QUARENTENA (4 esperados) ---")
-    print(df_clientes_quarentena[["id_cliente", "nome_cliente", "email", "_motivo_rejeicao"]].to_string())
+    print("\n--- PRODUTOS ENVIADOS PARA QUARENTENA (4 esperados) ---")
+    print(df_prod_quarentena[["id_produto", "nome_produto", "custo_unitario", "preco_venda", "_motivo_rejeicao"]].to_string())
+
 
 
 
