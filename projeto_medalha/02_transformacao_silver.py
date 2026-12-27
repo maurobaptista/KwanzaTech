@@ -2,6 +2,7 @@ import logging
 from datetime import datetime
 from pathlib import Path
 import pandas as pd
+import json
 
 # ================= CAMINHOS DO DATA LAKE ===================
 PASTA = Path(__file__).parent
@@ -176,17 +177,47 @@ def limpar_produtos(caminho_bronze):
     return df_silver, df_quarentena
 
 
-
 # ================= 3. TRANSFORMAÇÃO DE PEDIDOS ===================
 def limpar_pedidos(caminho_bronze, df_clientes_silver, df_produtos_silver):
     logging.info("[SILVER - PEDIDOS] Iniciando limpeza e validação...")
-    df = pd.read_json(caminho_bronze, encoding="utf-8")
+    
+    # 0. Ler e achatar (flatten) o JSON aninhado vindo da API
+    with open(caminho_bronze, "r", encoding="utf-8") as f:
+        dados_brutos = json.load(f)
+
+    df = pd.json_normalize(dados_brutos)
     total_entrada = len(df)
+
+    # Renomear as chaves achatadas para o padrão tabular plano
+    mapa_colunas = {
+        "cliente.id_cliente": "id_cliente",
+        "item.id_produto": "id_produto",
+        "item.quantidade": "quantidade",
+        "item.desconto_pct": "desconto_pct",
+        "pagamento.metodo": "metodo_pagamento",
+        "pagamento.status": "status"
+    }
+    df = df.rename(columns=mapa_colunas)
+
+    # Garantir que as colunas esperadas existem mesmo se algum JSON vier incompleto
+    colunas_obrigatorias = [
+        "id_pedido", "id_cliente", "id_produto",
+        "quantidade", "desconto_pct", "status", "data_pedido"
+    ]
+    for col in colunas_obrigatorias:
+        if col not in df.columns:
+            df[col] = pd.NA
+
+    # Caso algum registo malformado tenha deixado o dicionário pai residual, removemos para não quebrar o Parquet
+    colunas_aninhadas_residuais = [c for c in ["cliente", "item", "pagamento"] if c in df.columns]
+    if colunas_aninhadas_residuais:
+        df = df.drop(columns=colunas_aninhadas_residuais)
 
     # 1. Limpar espaços e converter vazios disfarçados em Nulo Real (pd.NA)
     colunas_texto = [
         "id_pedido", "id_cliente", "id_produto",
-        "quantidade", "desconto_pct", "status", "data_pedido"
+        "quantidade", "desconto_pct", "status", "data_pedido",
+        "canal", "metodo_pagamento"
     ]
     valores_falsos = ["", "N/A", "n/a", "NULL", "null", "None", "nan", "NaN"]
 
@@ -219,8 +250,11 @@ def limpar_pedidos(caminho_bronze, df_clientes_silver, df_produtos_silver):
         "ENTREGUE": "Concluído",
         "PENDENTE": "Pendente",
         "EM PROCESSAMENTO": "Pendente",
+        "AGUARDANDO": "Pendente",
         "CANCELADO": "Cancelado",
-        "DEVOLVIDO": "Cancelado"
+        "DEVOLVIDO": "Cancelado",
+        "ESTORNADO": "Cancelado",
+        "FALHOU": "Cancelado"
     }
     df["status"] = df["status"].str.upper().map(mapa_status).fillna("Desconhecido")
     df["data_pedido"] = pd.to_datetime(df["data_pedido"], format="mixed", dayfirst=True, errors="coerce")
