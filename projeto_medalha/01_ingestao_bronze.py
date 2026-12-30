@@ -99,7 +99,7 @@ def extrair_api(url_api, chave_api):
         logging.info("iniciando a conversao para JSON ")
         pacote=resposta.json()
 
-        # essa extracao e baseado nos resultados e saida da api, tal como se seleciona umachave em um dicionario
+        # essa extracao e baseado nos resultados e saida da api, tal como se seleciona uma chave em um dicionario
         dados = pacote.get("record", pacote).get("pedidos", [])
 
         for linha in dados:
@@ -161,6 +161,7 @@ if __name__ == "__main__":
         guardar_bronze(clientes, PASTA_BRONZE / "bronze_clientes.json")
         guardar_bronze(produtos, PASTA_BRONZE / "bronze_produtos.json")
         guardar_bronze(pedidos, PASTA_BRONZE / "bronze_pedidos.json")
+        
         logging.info("========== CAMADA BRONZE CONCLUÍDA COM SUCESSO ==========")
     else:
         logging.error("========== BRONZE ABORTADA: Uma das fontes falhou ou veio vazia ==========")

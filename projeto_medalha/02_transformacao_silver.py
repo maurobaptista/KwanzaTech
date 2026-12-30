@@ -384,30 +384,3 @@ if __name__ == "__main__":
 
 
 
-
-"""
-# 2. Função "Lupa": apenas lê o JSON e mostra o diagnóstico no ecrã
-def inspecionar_bronze(nome_entidade, caminho_json):
-    # Transforma o ficheiro JSON numa tabela Pandas (df)
-    df = pd.read_json(caminho_json, encoding="utf-8")
-
-    print("\n=======================================================")
-    print(f"TABELA: {nome_entidade} | Linhas: {df.shape[0]} | Colunas: {df.shape[1]}")
-    print("=======================================================")
-
-    print("\n--- 1. Tipos de cada coluna ---")
-    print(df.dtypes)
-
-    print("\n--- 2. Quantidade de valores vazios (nulos) por coluna ---")
-    print(df.isna().sum())
-
-    print("\n--- 3. Dados completos da tabela ---")
-    print(df.to_string())
-
-
-if __name__ == "__main__":
-    # Passamos a mesma "lupa" nos 3 ficheiros da Bronze
-    inspecionar_bronze("CLIENTES", PASTA_BRONZE / "bronze_clientes.json")
-    inspecionar_bronze("PRODUTOS", PASTA_BRONZE / "bronze_produtos.json")
-    inspecionar_bronze("PEDIDOS", PASTA_BRONZE / "bronze_pedidos.json")
-"""
